@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Я выбираю себя – трансформационная игра</title>
+<meta name="description" content="Трансформационная игра Александры Малиновской: ситуации из жизни, выбор реакции и путь к позиции Взрослого. Бесплатно, есть семейная версия.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихий, бережный, тёплый – как ведущий рядом
+   IDEA: дерево жизни – игровое поле, по которому фишка растёт от корней к кроне
+   PICTURE: дерево из 115 ячеек (корни тёплые → крона голубая) и карты состояний автора
+   COLOUR and TYPE: лесной зелёный, золото, кремовая бумага; Cormorant Garamond + Manrope, Caveat для «рукописных» листов
+   LAYOUT: телефон – панель хода, под ней дерево; широкий экран – дерево слева, ход справа */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e6,#141a13);--paper:light-dark(#fffdf6,#1d251b);--ink:light-dark(#26301f,#ece6d6);--soft:light-dark(#5d6653,#b4b09f);--line:light-dark(#e2d9c3,#334030);--green:light-dark(#3d5226,#a9c47f);--gold:light-dark(#b0862d,#d9b25b);--b0:#5a7a33;--b1:#cc6a26;--b2:#1f8a80;--b3:#6b4a8e;--child:#d9771f;--parent:#1d6b5c;--adult:#3e5574}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--green);color:light-dark(#fff,#142010);font-weight:700;letter-spacing:.01em}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.link{background:none;color:var(--soft);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:10px 8px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,14px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.top b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--green)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.top nav button{background:none;border:0;padding:10px 12px;border-radius:10px;color:var(--soft);font-weight:600;font-size:14px;min-height:44px}
+.top nav button:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:600px){.top{position:static;flex-direction:column;align-items:flex-start;gap:0;padding-bottom:4px}.top b{font-size:20px}.top nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;margin-left:-12px}.top nav button{flex:none}}
+</style>
+<header class="top">
+  <b>Я выбираю себя</b>
+  <nav><button data-open="rules">Правила</button><button id="navMaps" class="hidden" data-open="players">Карты игроков</button><button data-open="lookup">Ячейка №</button></nav>
+</header>
+
+<style>
+.home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,5vw,64px) max(5vw,16px);max-width:1240px;margin:auto}
+.home h1{font-size:clamp(44px,7vw,76px);color:var(--green)}
+.home .sub{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold);margin:10px 0 18px;font-weight:600}
+.home p{max-width:56ch}
+.poster{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,50,20,.55);aspect-ratio:1055/1491;background:#e9e0c8}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.trio{display:flex;gap:10px;margin:22px 0}
+.botnote{border-left:3px solid var(--gold);padding:10px 0 10px 16px;margin:0 0 22px;font-size:15px;max-width:56ch}.botnote a{color:var(--green);font-weight:700}
+.check{border-radius:18px;padding:18px 20px;margin:14px 0;color:#fff}.check h3{font-size:26px;margin:0 0 8px}.check p{margin:0 0 8px}.check a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:10px 18px;border-radius:999px;background:#fff;color:#26301f;font-weight:700;text-decoration:none}
+.trio span{flex:1;border-radius:14px;padding:12px;font-weight:700;font-size:14px;color:#fff}
+.trio small{display:block;font-weight:500;opacity:.9}
+@media(max-width:720px){.home{grid-template-columns:1fr}.poster{max-width:420px;margin:auto;order:-1}}
+</style>
+<main id="vHome" class="home">
+  <div>
+    <h1>Я выбираю себя</h1>
+    <div class="sub">Трансформационная игра пути</div>
+    <p>Путь от первого вдоха до мудрости – 112 ситуаций на дереве жизни, четыре блока и три паузы. На каждом шаге ты выбираешь свою первую реакцию и узнаёшь, из какой она позиции – Ребёнка, Родителя или Взрослого.</p>
+    <div class="trio"><span style="background:var(--child)">Ребёнок<small>чувствую, хочу</small></span><span style="background:var(--parent)">Родитель<small>знаю как надо</small></span><span style="background:var(--adult)">Взрослый<small>вижу и выбираю</small></span></div>
+    <div class="botnote"><b>Прошли бот «Жизнь. Правила игры» и написали свой манифест?</b> Проверьте себя в игре: если позиция Взрослого стала вашей, это будет видно по выборам. Ещё не проходили – игра покажет, где вам пока трудно. <a href="https://t.me/DreamPlanCreateBot" target="_blank" rel="noopener">Открыть бот в Telegram</a></div>
+    <div class="row"><button class="btn" id="bNew">Начать новую игру</button><button class="btn ghost hidden" id="bResume">Продолжить игру</button></div>
+    <p class="muted" id="resumeInfo" style="font-size:14px;margin-top:10px"></p>
+    <p class="muted" style="font-size:13px">Авторская трансформационная игра · Малиновская А.Ю. · 2026</p>
+  </div>
+  <div class="poster"><img src="img/poster.jpg" alt="Постер игры «Я выбираю себя»: дерево жизни с корнями"></div>
+</main>
+
+<style>
+.setup{max-width:760px;margin:auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.setup h2{font-size:clamp(32px,5vw,44px);color:var(--green);margin-bottom:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 22px}
+.seg button{text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);min-height:44px}
+.seg button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.seg b{display:block;font-size:17px}.seg small{color:var(--soft)}
+.pl{display:grid;grid-template-columns:28px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
+.pl .dot{width:22px;height:22px;border-radius:50%}
+.pl .x{background:none;border:0;font-size:22px;color:var(--soft);min-height:44px}
+.lab{font-weight:700;font-size:14px;margin:14px 0 6px;display:block}
+@media(max-width:600px){.pl{grid-template-columns:24px minmax(0,1fr) 92px 40px}.pl .age{grid-column:2/4}.seg{grid-template-columns:1fr}}
+</style>
+<section id="vSetup" class="setup hidden">
+  <h2>Новая игра</h2>
+  <span class="lab">Версия игры</span>
+  <div class="seg" id="verSeg">
+    <button data-v="base" aria-pressed="true"><b>Базовая</b><small>Для взрослых: варианты выбора, осознание, очки осознанности</small></button>
+    <button data-v="family" aria-pressed="false"><b>Семейная</b><small>Родители и дети вместе: мини-действия, очки силы</small></button>
+  </div>
+  <span class="lab">Игроки <span class="muted" style="font-weight:500">– имя и число рождения (от 1 до 9)</span></span>
+  <div id="plList"></div>
+  <button class="btn ghost" id="bAddPl" style="min-height:44px;padding:8px 18px">+ Добавить игрока</button>
+  <div class="row" style="margin-top:26px"><button class="btn" id="bToRitual">Дальше – настройка</button><button class="btn link" data-go="home">Назад</button></div>
+</section>
+
+<style>
+.ritual{min-height:calc(100vh - 66px);display:grid;place-items:center;padding:32px max(5vw,16px);text-align:center}
+.ritual .in{max-width:620px}
+.breath{width:150px;height:150px;margin:0 auto 30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4dc8e,#c9962b 55%,#5a7a33);animation:br 9s ease-in-out infinite;box-shadow:0 0 60px rgba(201,150,43,.45)}
+@keyframes br{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
+.ritual p{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.4vw,28px);line-height:1.35;margin:0 0 14px}
+</style>
+<section id="vRitual" class="ritual hidden"><div class="in">
+  <div class="breath" aria-hidden="true"></div>
+  <div id="ritualText"></div>
+  <p class="muted" style="font-family:Manrope;font-size:15px">Дышите вместе с кругом. Когда будете готовы – входите.</p>
+  <button class="btn" id="bStart" style="margin-top:10px">Мы готовы</button>
+</div></section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);padding:16px max(3vw,12px) 40px;max-width:1320px;margin:auto;align-items:start}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;grid-column:1/-1}
+.chip{flex:none;display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);font-size:14px;cursor:pointer;min-height:44px}
+.chip.on{border-color:var(--ink)}
+.chip i{width:20px;height:20px;border-radius:50%;flex:none}
+.chip small{color:var(--soft)}
+.boardWrap{position:sticky;top:78px}
+@media(max-width:900px){.game{grid-template-columns:1fr}.boardWrap{position:static;order:2}}
+</style>
+<section id="vGame" class="game hidden">
+  <div class="chips" id="chips"></div>
+
+<style>
+.board{position:relative;border-radius:22px;padding:14px 12px;background:linear-gradient(to top,light-dark(#f3dcc0,#3a2617) 0%,light-dark(#f2e6b8,#38331a) 30%,light-dark(#dcecc7,#1d3320) 58%,light-dark(#cfe3ea,#152a35) 100%);border:1px solid var(--line);overflow:hidden}
+.board h3{font-size:20px;margin:0 0 8px 4px;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.7vw,7px)}
+.nd{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;font-weight:700;font-size:clamp(10px,1.25vw,13px);background:color-mix(in srgb,var(--bc) 16%,var(--paper));border:2px solid color-mix(in srgb,var(--bc) 55%,transparent);color:color-mix(in srgb,var(--bc) 80%,var(--ink))}
+.nd.p{background:var(--gold);color:#fff;border-color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:clamp(14px,1.8vw,18px)}
+.nd.cur{box-shadow:0 0 0 3px var(--ink);z-index:2}
+.tk{position:absolute;display:flex;flex-wrap:wrap;gap:1px;justify-content:center;bottom:-3px;right:-3px;max-width:70%}
+.tk i{width:clamp(9px,1.3vw,13px);height:clamp(9px,1.3vw,13px);border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:50%}
+.start{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--soft)}
+</style>
+  <div class="boardWrap">
+    <div class="board"><h3>Дерево пути</h3><div class="grid" id="grid"></div>
+      <div class="start" id="startRow"></div>
+      <div class="legend"><span><i style="background:var(--b0)"></i>База 0–7</span><span><i style="background:var(--b1)"></i>Прошлое 7–21</span><span><i style="background:var(--b2)"></i>Настоящее 21–56</span><span><i style="background:var(--b3)"></i>Будущее 56–84</span><span><i style="background:var(--gold)"></i>П – пауза</span></div>
+    </div>
+  </div>
+
+<style>
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:0 20px 50px -35px rgba(40,50,20,.5)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:700;margin-bottom:14px}
+.who i{width:16px;height:16px;border-radius:50%}
+.panel h2{font-size:clamp(30px,4.4vw,42px);color:var(--green);margin:4px 0 10px}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;color:#fff;font-size:13px;font-weight:700}
+.stage{font-size:14px;color:var(--soft);margin-top:6px}
+.sit p{font-size:17px;margin:0 0 10px}
+.dice{display:flex;gap:16px;justify-content:center;margin:22px 0}
+.die{width:84px;height:84px;border-radius:18px;background:light-dark(#fff,#f1ead8);box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 10px 22px -10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:13px}
+.die b{width:14px;height:14px;border-radius:50%;background:#2d3a22;place-self:center;visibility:hidden}
+.die b.on{visibility:visible}
+.die.roll{animation:rl .5s ease-in-out}
+@keyframes rl{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(.85)}100%{transform:rotate(360deg) scale(1)}}
+.manual{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:14px;font-size:14px;color:var(--soft)}
+.manual button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.center{text-align:center}
+.msg{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.25;margin:8px 0 18px;color:var(--green)}
+.say{border-left:3px solid var(--gold);padding:6px 0 6px 16px;margin:14px 0;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.35}
+.box{border-radius:16px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+.box h4{margin:0 0 6px;font-size:13px;text-transform:none;color:var(--soft);font-weight:700}
+.box p{margin:0}
+.aff{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3.4vw,30px);line-height:1.2;color:var(--green);text-align:center;margin:20px 0 6px;font-weight:700}
+.tts{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:44px;margin:4px 0 8px}
+</style>
+<style>
+.deck{display:flex;gap:14px;justify-content:center;margin:20px 0 8px;perspective:900px}
+.cd{width:min(30%,150px);aspect-ratio:1054/1492;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .7s}
+.cd .f,.cd .k{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+.cd .k{background:radial-gradient(circle at 50% 38%,#e8c46c 0 9%,transparent 10%),repeating-radial-gradient(circle at 50% 38%,rgba(255,255,255,.08) 0 6px,transparent 6px 12px),linear-gradient(160deg,#3d5226,#22311a);border:5px solid #c9a34a}
+.cd .f{transform:rotateY(180deg)}.cd .f img{width:100%;height:100%;display:block}
+.cd.flip{transform:rotateY(180deg)}
+.cd.fade{opacity:.25;transform:scale(.9)}
+.drawn{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0}
+.drawn img{width:100%;border-radius:12px;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+.q{font-size:18px;font-weight:600;line-height:1.45}
+.q span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.others .q{font-size:16px;font-weight:500;margin-top:10px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);min-height:44px}
+.opt[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper))}
+.pts{display:grid;gap:8px;margin-top:8px}
+.pt{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);min-height:48px}
+.pt b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--gold);font-size:15px}
+.pt[aria-pressed=true]{border-color:var(--gold)}.pt[aria-pressed=true] b{background:var(--gold);color:#fff}
+.endrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:600px){.drawn{grid-template-columns:110px minmax(0,1fr)}.die{width:70px;height:70px;padding:11px}}
+</style>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(15,20,12,.55);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px 12px}
+.sheet .in{background:var(--bg);border-radius:22px;max-width:820px;width:100%;padding:clamp(18px,4vw,40px);position:relative}
+.sheet .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);font-size:22px}
+.sheet h2{font-size:clamp(28px,4vw,38px);color:var(--green);margin:0 44px 14px 0}
+.sheet h3{font-size:22px;color:var(--green);margin:22px 0 6px}
+.sheet .rules p{margin:0 0 8px}.sheet .rules li{margin:0 0 4px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--green);color:light-dark(#fff,#142010);border-color:var(--green)}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form2 .w{grid-column:1/-1}
+.form2 label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+@media(max-width:600px){.form2{grid-template-columns:1fr}}
+.prev{margin-top:18px;border-radius:12px;overflow:hidden;box-shadow:0 16px 36px -20px rgba(0,0,0,.5);background:#efe6d0}
+.prev img{width:100%;display:block}
+.ptbl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;margin:8px 0}
+.ptbl div{background:var(--paper);border-radius:10px;padding:8px 4px}.ptbl b{display:block;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:60;font-size:14px;max-width:90vw}
+</style>
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"><div class="in"><button class="close" id="sheetX" aria-label="Закрыть">×</button><div id="sheetBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS=['#c9962b','#1f8a80','#7a4f9a','#d0642b','#2f6690','#5a7a33'];
+const BLOCKS=[{n:'База',a:'0–7 лет',c:'var(--b0)',hex:'#5a7a33'},{n:'Прошлое',a:'7–21 год',c:'var(--b1)',hex:'#cc6a26'},{n:'Настоящее',a:'21–56 лет',c:'var(--b2)',hex:'#1f8a80'},{n:'Будущее',a:'56–84 года',c:'var(--b3)',hex:'#6b4a8e'}];
+const ST={child:{n:'Ребёнок',c:'var(--child)',img:'img/card-child.jpg'},parent:{n:'Родитель',c:'var(--parent)',img:'img/card-parent.jpg'},adult:{n:'Взрослый',c:'var(--adult)',img:'img/card-adult.jpg'}};
+const POS={wc:{n:'Травмированный Ребёнок',c:'var(--child)',pts:1},fc:{n:'Свободный Ребёнок',c:'var(--child)',pts:2},cp:{n:'Контролирующий Родитель',c:'var(--parent)',pts:1},np:{n:'Поддерживающий Родитель',c:'var(--parent)',pts:2},a:{n:'Взрослый',c:'var(--adult)',pts:3}};
+const PATH=[];for(let i=1;i<=112;i++){PATH.push(i);if(i===6)PATH.push('P1');if(i===35)PATH.push('P2');if(i===92)PATH.push('P3')}
+const LAST=PATH.length-1, IP2=PATH.indexOf('P2');
+const blockOf=x=>x==='P1'?0:x==='P2'?1:x==='P3'?2:x<=6?0:x<=35?1:x<=92?2:3;
+const PTS={base:{name:'Очки осознанности',list:[[1,'Честно признал(а) свою реакцию'],[2,'Осознал(а) автоматический сценарий'],[3,'Прожил(а) ситуацию из позиции Взрослого']]},family:{name:'Очки силы',list:[[1,'Включился(ась) в процесс'],[2,'Честно выразил(а) реакцию'],[3,'Попробовал(а) новый способ реагировать']]}};
+const RITUAL={base:['Закрой глаза. Почувствуй себя здесь и сейчас. Заметь свой опыт, свои роли, свою историю.','Пауза.','А теперь представь, что ты отпускаешь всё это. И становишься новорождённым. Без ожиданий. Без ролей. Без прошлого. Просто живым.'],family:['Закрой глаза. Почувствуй себя здесь и сейчас. Заметь, какой ты сегодня – с опытом, мыслями, эмоциями.','Пауза.','А теперь представь, что ты отпускаешь всё это. И становишься новорождённым. Без ролей. Без ожиданий. Без прошлого.']};
+let D=null,G=null,setupV='base',setupPl=[],tts=null,downloads=null;
+const KEY='yvs-game-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),3200)};
+const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+
+function show(v){for(const id of ['vHome','vSetup','vRitual','vGame'])$('#'+id).classList.toggle('hidden',id!==v);$('#navMaps').classList.toggle('hidden',!G);window.scrollTo(0,0)}
+
+/* ---------- home & setup ---------- */
+function home(){const s=load();$('#bResume').classList.toggle('hidden',!s);$('#resumeInfo').textContent=s?`Сохранённая игра: ${s.v==='base'?'базовая':'семейная'} версия, ${s.players.map(p=>p.name).join(', ')}`:'';show('vHome')}
+function newPlayer(i){return{name:'',birth:'',age:'adult',color:COLORS[i%6]}}
+function renderSetup(){
+  document.querySelectorAll('#verSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===setupV));
+  $('#plList').innerHTML=setupPl.map((p,i)=>`<div class="pl"><i class="dot" style="background:${p.color}"></i><input data-i="${i}" data-k="name" value="${esc(p.name)}" placeholder="Имя игрока ${i+1}" aria-label="Имя игрока ${i+1}"><select data-i="${i}" data-k="birth" aria-label="Число рождения"><option value="">Число…</option>${[1,2,3,4,5,6,7,8,9].map(n=>`<option ${+p.birth===n?'selected':''}>${n}</option>`).join('')}</select>${setupV==='family'?`<select class="age" data-i="${i}" data-k="age" aria-label="Кто играет"><option value="adult" ${p.age==='adult'?'selected':''}>Взрослый</option><option value="teen" ${p.age==='teen'?'selected':''}>Ребёнок 10+</option><option value="kid" ${p.age==='kid'?'selected':''}>Ребёнок до 10</option></select>`:'<span></span>'}<button class="x" data-del="${i}" aria-label="Убрать игрока" ${setupPl.length<2?'disabled':''}>×</button></div>`).join('');
+  $('#bAddPl').classList.toggle('hidden',setupPl.length>=6);
+}
+$('#verSeg').onclick=e=>{const b=e.target.closest('button');if(b){setupV=b.dataset.v;renderSetup()}};
+$('#plList').oninput=e=>{const t=e.target;if(t.dataset.k)setupPl[t.dataset.i][t.dataset.k]=t.value};
+$('#plList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){setupPl.splice(+b.dataset.del,1);setupPl.forEach((p,i)=>p.color=COLORS[i]);renderSetup()}};
+$('#bAddPl').onclick=()=>{setupPl.push(newPlayer(setupPl.length));renderSetup()};
+$('#bNew').onclick=()=>{setupPl=[newPlayer(0),newPlayer(1)];renderSetup();show('vSetup')};
+$('#bResume').onclick=()=>{G=load();if(G){renderGame();show('vGame')}};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go==='home')home()});
+$('#bToRitual').onclick=()=>{
+  const pl=setupPl.filter(p=>p.name.trim());
+  if(!pl.length)return toast('Впишите имя хотя бы одного игрока');
+  if(pl.some(p=>!p.birth))return toast('Выберите число рождения для каждого игрока');
+  G={v:setupV,host:'',date:today(),cur:0,phase:'start',t:{},log:[],
+    players:pl.map((p,i)=>({id:i,name:p.name.trim(),birth:+p.birth,age:setupV==='family'?p.age:'adult',color:COLORS[i],idx:-1,entered:false,pts:[0,0,0,0],skip:0,p1:false,p3:false,second:false,finished:false,choices:[],
+      map:{start:'',now:'',support:'',disc:['','','',''],react:['','',''],newch:'',phrases:'',take:'',step:''},
+      pause:{},cert:{}}))};
+  $('#ritualText').innerHTML=RITUAL[G.v].map(t=>`<p>${esc(t)}</p>`).join('');save();show('vRitual');
+};
+$('#bStart').onclick=()=>{renderGame();show('vGame')};
+
+/* ---------- board ---------- */
+function renderBoard(){
+  const cells=[];for(let i=0;i<120;i++){const row=Math.floor(i/8),c=i%8,col=row%2?7-c:c;cells.push({i,row,col})}
+  const cp=G.players[G.cur];
+  $('#grid').innerHTML=cells.map(({i,row,col})=>{const x=PATH[i];const style=`grid-row:${15-row};grid-column:${col+1}`;
+    if(x===undefined)return `<div style="${style}"></div>`;
+    const here=G.players.filter(p=>p.idx===i);const isP=typeof x==='string';
+    return `<div class="nd ${isP?'p':''} ${cp&&cp.idx===i?'cur':''}" style="${style};--bc:${BLOCKS[blockOf(x)].hex}" title="${isP?'Пауза '+x[1]:'Ячейка '+x}">${isP?'П':x}${here.length?`<span class="tk">${here.map(p=>`<i style="background:${p.color}" title="${esc(p.name)}"></i>`).join('')}</span>`:''}</div>`}).join('');
+  const out=G.players.filter(p=>p.idx<0);
+  $('#startRow').innerHTML=out.length?'У начала пути: '+out.map(p=>`<span class="row" style="gap:5px"><i style="width:12px;height:12px;border-radius:50%;background:${p.color};display:inline-block"></i>${esc(p.name)}</span>`).join(' '):'';
+}
+function renderChips(){
+  $('#chips').innerHTML=G.players.map((p,i)=>{const x=PATH[p.idx];const where=p.finished?'путь пройден':p.idx<0?(p.entered?'у начала':'ждёт входа'):typeof x==='string'?'пауза':'ячейка '+x;
+    return `<button class="chip ${i===G.cur&&G.phase!=='over'?'on':''}" data-map="${i}"><i style="background:${p.color}"></i><span><b>${esc(p.name)}</b> <small>${where} · ${p.pts.reduce((a,b)=>a+b,0)} очк.</small></span></button>`}).join('');
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-map]');if(b)openMap(+b.dataset.map)};
+
+/* ---------- dice ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const dieHTML=(v,id)=>`<div class="die" id="${id}" aria-label="Кубик: ${v||'–'}">${[...Array(9)].map((_,k)=>`<b class="${v&&PIPS[v].includes(k)?'on':''}"></b>`).join('')}</div>`;
+function animDice(ids,vals){return new Promise(res=>{let n=0;const t=setInterval(()=>{ids.forEach((id,k)=>{const el=$('#'+id);if(!el)return;const v=n<6?1+rnd(6):vals[k];el.outerHTML=dieHTML(v,id)});if(++n>6){clearInterval(t);ids.forEach(id=>$('#'+id)?.classList.add('roll'));setTimeout(res,450)}},90)})}
+
+/* ---------- game flow ---------- */
+const P=()=>G.players[G.cur];
+const C=n=>D[G.v==='base'?'base':'family'][n-1];
+function nextPlayer(){
+  if(G.players.every(p=>p.finished)){G.phase='over';return render()}
+  let i=G.cur;do{i=(i+1)%G.players.length}while(G.players[i].finished);
+  G.cur=i;G.phase='start';G.t={};render();
+}
+function renderGame(){renderBoard();renderChips();render()}
+function head(){const p=P();return `<div class="who"><i style="background:${p.color}"></i><span>Ход: ${esc(p.name)}</span>${G.t&&G.t.rolled?`<span class="muted" style="font-weight:600">· выпало ${G.t.rolled}</span>`:''}${p.age==='kid'?' <span class="muted" style="font-weight:500">· играет из позиции Ребёнка</span>':''}</div>`}
+function render(){
+  save();renderBoard();renderChips();
+  const el=$('#panel'),p=P(),ph=G.phase;
+  if(ph==='over')return el.innerHTML=overHTML();
+  if(ph==='start'){
+    if(p.skip>0){el.innerHTML=head()+`<h2>Осознанная остановка</h2><p class="sit">${esc(p.name)} пропускает этот ход. Это не потеря времени – это пауза, в которой укладывается пройденное.</p><div class="endrow"><span></span><button class="btn" id="bSkip">Дальше</button></div>`;$('#bSkip').onclick=()=>{p.skip--;nextPlayer()};return}
+    if(!p.entered)return entryHTML(el);
+    return rollHTML(el);
+  }
+  if(ph==='cell')return cellHTML(el);
+  if(ph==='pause')return pauseHTML(el);
+  if(ph==='finale')return finaleHTML(el);
+}
+function entryHTML(el){
+  const p=P(),two=G.v==='base',t=p.birth>6?p.birth-6:p.birth,r=G.t.entry;
+  const rule=two?`Брось два кубика. Ты войдёшь в игру, когда на одном из них${p.birth>6?` (${p.birth} = ${t})`:''} или в сумме выпадет твоё число рождения – <b>${p.birth}</b>.`:`Брось кубик. Ты войдёшь в игру, когда выпадет твоё число рождения – <b>${p.birth}</b>${p.birth>6?` (${p.birth} = ${t})`:''}.`;
+  el.innerHTML=head()+`<h2>Вход в игру</h2><p>${rule}</p><div class="dice">${dieHTML(r?.[0],'d1')}${two?dieHTML(r?.[1],'d2'):''}</div>`+
+   (r?(r.ok?`<p class="msg center">Ты входишь в игру.</p><div class="center"><button class="btn" id="bEnter">Войти в ячейку 1</button></div>`:`<p class="msg center">Не сейчас.</p><p class="center muted">Ты не управляешь моментом начала – но можешь встретить его осознанно. Доверие процессу начинается здесь.</p><div class="center"><button class="btn" id="bPass">Передать ход</button></div>`)
+   :`<div class="center"><button class="btn" id="bRoll">${two?'Бросить кубики':'Бросить кубик'}</button></div><div class="manual">Кубики на столе? <button class="btn link" id="mYes" style="width:auto">совпало</button><button class="btn link" id="mNo" style="width:auto">не совпало</button></div>`);
+  const fin=(ok,vals)=>{G.t.entry={ok,0:vals[0],1:vals[1]};render()};
+  if(!r){$('#bRoll').onclick=async()=>{$('#bRoll').disabled=true;const a=1+rnd(6),b=1+rnd(6);await animDice(two?['d1','d2']:['d1'],[a,b]);const ok=two?(a===t||b===t||a+b===p.birth):a===t;fin(ok,[a,b])};$('#mYes').onclick=()=>fin(true,[]);$('#mNo').onclick=()=>fin(false,[])}
+  else if(r.ok)$('#bEnter').onclick=()=>{p.entered=true;p.idx=0;G.log.push(`${p.name} вошёл(ла) в игру`);G.phase='cell';G.t={};render();scrollPanel()};
+  else $('#bPass').onclick=nextPlayer;
+}
+function rollHTML(el){
+  const p=P(),x=PATH[p.idx];
+  el.innerHTML=head()+`<h2>${p.idx<0?'Путь начинается заново':typeof x==='string'?'После паузы':'Ячейка '+x+' пройдена'}</h2><p class="muted">${p.second?'Второй круг блока «Настоящее» – теперь с тем, что ты уже узнал(а) о себе.':'Брось кубик и сделай следующий шаг по дереву.'}</p><div class="dice">${dieHTML(0,'d1')}</div><p class="msg center" id="rolled" aria-live="polite"></p><div class="center"><button class="btn" id="bRoll">Бросить кубик</button></div><div class="manual">Кубик на столе – выпало: ${[1,2,3,4,5,6].map(n=>`<button data-m="${n}">${n}</button>`).join('')}</div>`;
+  const go=async(v,anim)=>{el.querySelectorAll('button').forEach(b=>b.disabled=true);if(anim)await animDice(['d1'],[v]);else $('#d1').outerHTML=dieHTML(v,'d1');$('#rolled').textContent='Выпало: '+v;await new Promise(r=>setTimeout(r,1100));await move(v)};
+  $('#bRoll').onclick=()=>go(1+rnd(6),true);
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go(+b.dataset.m,false));
+}
+async function move(steps){
+  const p=P();
+  for(let s=0;s<steps;s++){
+    if(p.idx>=LAST)break;
+    p.idx++;renderBoard();renderChips();await new Promise(r=>setTimeout(r,230));
+    const x=PATH[p.idx];
+    if(x==='P1'||x==='P2'||(x==='P3'&&!p.p3))break;
+  }
+  const x=PATH[p.idx];
+  G.t={rolled:steps};G.phase=(typeof x==='string'&&!(x==='P3'&&p.p3))?'pause':'cell';
+  if(G.phase==='cell'&&typeof x==='string'){G.phase='start';return nextPlayer()}
+  render();scrollPanel();
+}
+const scrollPanel=()=>{if(innerWidth<900)$('#panel').scrollIntoView({behavior:'smooth',block:'start'})};
+
+/* ---------- cell ---------- */
+function cellHTML(el){
+  const p=P(),n=PATH[p.idx],c=C(n),b=BLOCKS[blockOf(n)],t=G.t,base=G.v==='base';
+  const kid=p.age==='kid';
+  if(!t.deck)t.deck=kid?['child']:shuffle(['child','parent','adult']);
+  const q=k=>c[k]||'';
+  let h=head()+`<span class="tag" style="background:${b.c}">${b.n} · ${b.a}</span>${c.stage?`<div class="stage">${esc(c.stage)}</div>`:''}<h2>${n}. ${esc(c.title)}</h2>`+
+   `<button class="tts hidden" id="bTts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Прочитать вслух</span></button>`+
+   `<div class="sit">${c.text.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+  const R=(base?D.reactBase:D.reactFamily)?.[n];
+  if(R){
+    const opt=(arr,attr,picked,dis)=>`<div class="opts">${arr.map(i=>`<button class="opt" ${attr}="${i}" aria-pressed="${picked===i}" ${dis?'disabled':''}>${esc(R[i][1])}</button>`).join('')}</div>`;
+    const reveal=(i,pts,extra)=>{const r=R[i],ps=POS[r[0]],card=ST[r[0]==='a'?'adult':r[0]==='wc'||r[0]==='fc'?'child':'parent'];
+      return `<div class="drawn"><img src="${card.img}" alt="Карта ${card.n}"><div><h4 style="margin:0 0 4px;font-size:13px;color:var(--soft)">Ты выбрал(а) реакцию из позиции</h4><div class="q"><span style="color:${ps.c};font-size:22px">${ps.n}</span></div><p style="margin:6px 0 0;font-weight:700;color:var(--gold)">${pts}</p>${extra||''}</div></div><div class="box"><h4>На что обратить внимание</h4><p>${esc(r[2])}</p></div>`};
+    if(!t.order)t.order=shuffle([0,1,2,3,4]);
+    h+=`<div class="box"><h4>Какая реакция тебе привычнее? Выбери первую, которая возникает на эту ситуацию</h4>${opt(t.order,'data-r',t.pick,t.pick!==undefined)}</div>`;
+    let ready=false;
+    if(t.pick!==undefined){
+      const k=R[t.pick][0];
+      if(k==='a'){h+=reveal(t.pick,'+3 очка',`<p style="margin:6px 0 0">Поздравляю – ты смотришь на ситуацию из позиции Взрослого.</p>`);ready=true}
+      else if(k==='fc'||k==='np'){h+=reveal(t.pick,'+2 очка');ready=true}
+      else{
+        h+=reveal(t.pick,'+1 очко – за честность с собой');
+        if(!t.order2)t.order2=R.map((r,i)=>i).filter(i=>['fc','np','a'].includes(R[i][0]));t.order2=shuffle(t.order2);
+        h+=`<div class="box"><h4>А как можно поступить иначе?</h4>${opt(t.order2,'data-r2',t.pick2,t.pick2!==undefined)}</div>`;
+        if(t.pick2!==undefined){const k2=R[t.pick2][0];h+=reveal(t.pick2,k2==='a'?'+3 очка вместо +1':'+2 очка вместо +1',k2==='a'?`<p style="margin:6px 0 0">Поздравляю – это позиция Взрослого.</p>`:'');ready=true}
+        else h+=`<div class="endrow"><button class="btn link" id="bKeep">Оставить свой ответ</button><span></span></div>`;
+        if(t.keep)ready=true;
+      }
+    }
+    if(ready&&!base){
+      const fin=R[t.pick2!==undefined?t.pick2:t.pick][0],ck=fin==='a'?'adult':fin==='wc'||fin==='fc'?'child':'parent';
+      if(c[ck])h+=`<div class="box"><h4>Поговорите вместе – вопрос карты «${ST[ck].n}»</h4><p>${esc(c[ck][0].toUpperCase()+c[ck].slice(1))}</p></div>`;
+      if(c.action)h+=`<div class="box" style="border:2px solid var(--gold)"><h4>Мини-действие – обязательная часть хода</h4><p>${esc(c.action)}</p></div>`;
+      if(c.aff)h+=`<div class="aff">${esc(c.aff)}</div>`;
+    }else if(ready){
+      h+=`<div class="box"><h4>Взгляд Взрослого</h4>${c.adultNew?`<p>${esc(c.adultNew)}</p>`:''}${c.aff?`<div class="aff" style="margin:14px 0 4px">${esc(c.aff)}</div>`:''}</div>`;
+      if(c.aware)h+=`<div class="box"><h4>Осознание</h4><p>${esc(c.aware)}</p></div>`;
+    }
+    if(ready){
+      h+=`<button class="opt" id="bLater" aria-pressed="${!!t.later}" style="width:100%">${t.later?'Отмечено – вернёмся к этому позже':'Сейчас сложно с этим – отметить и вернуться позже'}</button>`;
+      h+=`<label class="lab" for="note">Что зацепило? <span class="muted" style="font-weight:500">– попадёт в карту игрока</span></label><textarea id="note" placeholder="Можно не писать – молчание тоже ответ">${esc(t.note||'')}</textarea><div class="endrow"><button class="btn link" id="bNoAns">Не отвечать – это тоже ответ</button><button class="btn" id="bEnd">Завершить ход</button></div>`;
+    }else if(t.pick===undefined)h+=`<div class="endrow"><button class="btn link" id="bNoAns">Не отвечать – это тоже ответ</button><span></span></div>`;
+    el.innerHTML=h;bindCell(el,c,t,q);
+    el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{t.pick=+b.dataset.r;render()});
+    el.querySelectorAll('[data-r2]').forEach(b=>b.onclick=()=>{t.pick2=+b.dataset.r2;render()});
+    $('#bKeep')&&($('#bKeep').onclick=()=>{t.keep=true;render()});
+    $('#bLater')&&($('#bLater').onclick=()=>{t.later=!t.later;render()});
+    return;
+  }
+  if(!t.drawn){
+    h+=`<p class="center" style="margin-top:18px;font-weight:700">${kid?'Переверни свою карту':'Вытяни карту состояния'}</p><div class="deck">${t.deck.map(k=>`<button class="cd" data-k="${k}" aria-label="Карта рубашкой вверх"><span class="k"></span><span class="f"><img src="${ST[k].img}" alt="Карта ${ST[k].n}"></span></button>`).join('')}</div>`;
+  }else{
+    const s=ST[t.drawn],others=['child','parent','adult'].filter(k=>k!==t.drawn);
+    h+=`<div class="drawn"><img src="${s.img}" alt="Карта ${s.n}"><div><div class="q"><span style="color:${s.c}">${s.n}</span>${esc(q(t.drawn))}</div>${kid?'<p class="muted" style="font-size:14px;margin-top:10px">Можно ответить словами, жестом, движением, звуком – любой отклик уже ответ.</p>':''}</div></div>`;
+    if(!kid)h+=t.others?`<div class="others box"><h4>Из двух других состояний</h4>${others.map(k=>`<div class="q"><span style="color:${ST[k].c}">${ST[k].n}</span>${esc(q(k))}</div>`).join('')}</div>`:`<button class="btn link" id="bOthers">Проиграть из двух других состояний – по желанию</button>`;
+    if(base){
+      if(c.adultNew)h+=`<div class="box"><h4>Взрослый – новый взгляд</h4><p>${esc(c.adultNew)}</p></div>`;
+      if(c.choice){const o=c.choice.split('/').map(x=>x.trim()).filter(Boolean);h+=`<div class="box"><h4>Выбор – что ближе тебе сейчас?</h4><div class="opts">${o.map((x,i)=>`<button class="opt" data-o="${i}" aria-pressed="${t.choice===i}">${esc(x[0].toUpperCase()+x.slice(1))}</button>`).join('')}</div></div>`}
+      if(c.aware)h+=`<div class="box"><h4>Осознание</h4><p>${esc(c.aware)}</p></div>`;
+    }else{
+      h+=`<div class="box"><h4>Мини-действие – обязательная часть хода</h4><p>${esc(c.action)}</p></div>`;
+    }
+    if(c.aff)h+=`<div class="aff">${esc(c.aff)}</div>`;
+    h+=`<div class="box" style="background:none;padding:0"><h4>${PTS[G.v].name} за этот ход – не оценка, а след пути</h4><div class="pts">${PTS[G.v].list.map(([v,l])=>`<button class="pt" data-p="${v}" aria-pressed="${!!(t.pts||[]).includes(v)}"><b>+${v}</b>${l}</button>`).join('')}</div></div>`+
+      `<label class="lab" for="note">Что зацепило? <span class="muted" style="font-weight:500">– попадёт в карту игрока</span></label><textarea id="note" placeholder="Можно не писать – молчание тоже ответ">${esc(t.note||'')}</textarea>`+
+      `<div class="endrow"><button class="btn link" id="bNoAns">Не отвечать – это тоже ответ</button><button class="btn" id="bEnd">Завершить ход</button></div>`;
+  }
+  el.innerHTML=h;bindCell(el,c,t,q);
+}
+function bindCell(el,c,t,q){
+  if(tts){$('#bTts').classList.remove('hidden');$('#bTts').onclick=()=>speak([c.title,...c.text,t.drawn?ST[t.drawn].n+'. '+q(t.drawn):''].filter(Boolean).join('\n'))}
+  el.querySelectorAll('.cd').forEach(b=>b.onclick=()=>{if(t.drawn)return;b.classList.add('flip');el.querySelectorAll('.cd').forEach(o=>o!==b&&o.classList.add('fade'));t.drawn=b.dataset.k;save();setTimeout(render,1100)});
+  $('#bOthers')&&($('#bOthers').onclick=()=>{t.others=true;render()});
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{t.choice=+b.dataset.o;el.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));save()});
+  el.querySelectorAll('.pt').forEach(b=>b.onclick=()=>{t.pts=t.pts||[];const v=+b.dataset.p;t.pts=t.pts.includes(v)?t.pts.filter(x=>x!==v):[...t.pts,v];b.setAttribute('aria-pressed',t.pts.includes(v));save()});
+  $('#note')&&($('#note').oninput=e=>{t.note=e.target.value;save()});
+  $('#bEnd')&&($('#bEnd').onclick=()=>endCell(true));
+  $('#bNoAns')&&($('#bNoAns').onclick=()=>endCell(false));
+}
+function endCell(answered){
+  const p=P(),n=PATH[p.idx],t=G.t,bl=blockOf(n),c=C(n);
+  if(answered){
+    const R=(G.v==='base'?D.reactBase:D.reactFamily)?.[n];
+    const fin=R&&(t.pick2!==undefined?t.pick2:t.pick);
+    const sum=R&&t.pick!==undefined?POS[R[fin][0]].pts:(t.pts||[]).reduce((a,b)=>a+b,0);p.pts[bl]+=sum;
+    if(R&&t.pick!==undefined)p.choices.push({n,ch:R[fin][1],pos:R[fin][0],first:R[t.pick][0],changed:t.pick2!==undefined});
+    if(t.later){p.later=p.later||[];p.later.push(n+'. '+c.title)}
+    if(t.note&&t.note.trim())p.map.disc[bl]=(p.map.disc[bl]?p.map.disc[bl]+'; ':'')+t.note.trim();
+    if(t.choice!==undefined&&c.choice)p.choices.push({n,ch:c.choice.split('/')[t.choice].trim()});
+  }
+  if(p.idx>=LAST){p.finished=false;G.phase='finale';G.t={};return render()}
+  nextPlayer();
+}
+async function speak(text){try{await tts.speak(text,{language:'ru',rate:.92})}catch(e){if(e&&e.code==='not_granted'){tts=null;render()}}}
+
+/* ---------- pauses ---------- */
+const PZ={
+ base:{
+  P1:{t:'Пауза 1 – Первый выбор',say:'Ты подошёл к первой точке остановки. До этого ты шёл через опыт. Сейчас появляется первый осознанный выбор. Можно продолжать путь – шаг за шагом, проживая процесс. А можно попробовать обойти его – ускориться и сразу оказаться дальше.',
+      fast:'Ты выбрал результат без проживания пути. Иногда мы так делаем в жизни – хотим быстрее, минуя этапы. Но без проживания это чужой опыт – не твой.',go:'Ты выбрал идти через процесс. Это про доверие, включённость и готовность проживать свой путь.',
+      q:['Где в жизни я пытаюсь ускорить результат?','Где избегаю проживания этапов?','Где выбираю путь, а не быстрый выход?'],aff:'«Мой путь формируется через проживание, а не через попытку его обойти.»'},
+  P2:{t:'Пауза 2 – Сборка себя',say:'Ты прошёл этап, в котором формировался. Сейчас важно не идти дальше автоматически – а остановиться и увидеть, с чем ты входишь во взрослую жизнь.',
+      q:['Что ценно во мне? – какие качества, черты, опыт я признаю своими','Что ценно в том, где я? – в каком пространстве я нахожусь и что в нём для меня важно','Что ценно в том, как я? – как я действую, выбираю, двигаюсь? Мой способ жить – это мой выбор или привычка?','Что ценно в том, с кем я и зачем я? – какие отношения я строю и есть ли в них смысл для меня?'],fin:'Кем я был(а) – и кем я выбираю быть дальше'},
+  P3:{t:'Пауза 3 – Твой выбор',say:'Ты у последней границы настоящего. Здесь два пути. Выбор – твой.',
+      q:['Какие изменения произошли во мне за этот период?','Какие модели я вижу в себе – устойчивые, повторяющиеся?','Как я выбираю жить дальше?'],
+      back:'Второй круг – это не провал. Это глубина. Те, кто возвращается, проходят настоящее дважды и уходят в будущее с другим качеством присутствия.'}},
+ family:{
+  P1:{t:'Пауза 1 – Первый выбор',say:'Ты дошёл до первой остановки. Иногда хочется быстрее – перепрыгнуть, срезать путь. А иногда – идти своим шагом.',fast:'Ты выбрал(а) быстрее. Путь начинается заново – теперь чуть осознаннее.',go:'Ты выбрал(а) идти своим шагом.',
+      q:['Где в жизни ты торопишь события?','Что пытаешься прожить быстрее?','А где позволяешь себе идти постепенно?'],aff:'«Я могу идти своим путём и проживать его.»'},
+  P2:{t:'Пауза 2 – После блока «Прошлое»',say:'Иногда важно не идти дальше сразу, а заметить, что уже изменилось внутри.',q:['Что я узнал(а) о себе?','Что во мне уже есть сильного?','Что я хочу делать по-другому дальше?'],fin:'Дальше я выбираю…'},
+  P3:{t:'Пауза 3 – После блока «Настоящее»',say:'Это момент не для движения вперёд, а для внутренней остановки и пересборки.',q:['Что я пересобрал(а) в себе?','На что я теперь опираюсь?','Что я больше не хочу нести дальше?'],aff:'«Я выбираю жить из своей опоры.»'}}};
+function qFields(key,qs,p){const a=p.pause[key]=p.pause[key]||[];return qs.map((q,i)=>`<label class="lab" for="pq${i}">${esc(q)}</label><textarea id="pq${i}" data-pq="${i}" placeholder="Можно ответить вслух и не записывать">${esc(a[i]||'')}</textarea>`).join('')}
+function pauseHTML(el){
+  const p=P(),x=PATH[p.idx],z=PZ[G.v][x],t=G.t;
+  let h=head()+`<span class="tag" style="background:var(--gold)">П · пауза</span><h2>${esc(z.t)}</h2><div class="say">«${esc(z.say)}»</div>`;
+  if(x==='P1'){
+    if(!t.ch)h+=`<div class="opts" style="margin-top:16px"><button class="opt" data-c="fast"><b>Ускориться</b></button><button class="opt" data-c="go"><b>Идти своим путём</b></button></div>`;
+    else h+=`<div class="say">«${esc(t.ch==='fast'?z.fast:z.go)}»</div><p class="muted">${t.ch==='fast'?'Путь начинается заново – с самого начала.':`+3 ${G.v==='base'?'к очкам осознанности':'к очкам силы'} – за доверие процессу.`}</p><div class="box"><h4>Осознание</h4>${z.q.map(q=>`<p>– ${esc(q)}</p>`).join('')}</div><div class="aff">${esc(z.aff)}</div><div class="endrow"><span></span><button class="btn" id="bPz">Дальше</button></div>`;
+  }else if(x==='P3'&&G.v==='base'){
+    if(!t.ch)h+=`<div class="opts" style="margin-top:16px"><button class="opt" data-c="stay"><b>Остановиться и оглянуться</b></button><button class="opt" data-c="back"><b>Пройти «Настоящее» ещё раз</b></button></div>`;
+    else if(t.ch==='back')h+=`<div class="say">«${esc(z.back)}»</div><div class="endrow"><span></span><button class="btn" id="bPz">Вернуться и бросить кубик</button></div>`;
+    else h+=`<p>Следующий ход пропускается – это осознанная остановка.</p>${qFields('P3',z.q,p)}<div class="endrow"><span></span><button class="btn" id="bPz">Записано – дальше</button></div>`;
+  }else{
+    h+=`<p>Игрок пропускает следующий ход – это осознанная остановка. Ответь${G.v==='family'?' про себя или вслух':''}:</p>${qFields(x,z.q,p)}`+
+      (z.fin?`<label class="lab" for="pfin">${esc(z.fin)}</label><input id="pfin" value="${esc(p.pause[x+'f']||'')}">`:'')+(z.aff?`<div class="aff">${esc(z.aff)}</div>`:'')+
+      `<div class="endrow"><span></span><button class="btn" id="bPz">Дальше</button></div>`;
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{t.ch=b.dataset.c;render()});
+  el.querySelectorAll('[data-pq]').forEach(a=>a.oninput=()=>{p.pause[x==='P3'?'P3':x][+a.dataset.pq]=a.value;save()});
+  $('#pfin')&&($('#pfin').oninput=e=>{p.pause[x+'f']=e.target.value;save()});
+  const b=$('#bPz');if(!b)return;
+  b.onclick=()=>{
+    if(x==='P1'){if(t.ch==='go'){p.pts[0]+=3;p.p1=true;p.idx=PATH.indexOf('P1')}else{p.idx=-1}return nextPlayer()}
+    if(x==='P3'&&G.v==='base'&&t.ch==='back'){p.p3=true;p.second=true;p.idx=IP2;G.phase='start';G.t={};return render()}
+    if(x==='P3')p.p3=true;
+    p.skip=1;nextPlayer();
+  };
+}
+
+/* ---------- finale ---------- */
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):t;
+function pathSummary(p){
+  const ch=p.choices.filter(x=>x.first);const cnt={};ch.forEach(x=>cnt[x.first]=(cnt[x.first]||0)+1);
+  const order=Object.keys(POS).filter(k=>cnt[k]).sort((a,b)=>cnt[b]-cnt[a]);
+  const top=order[0];const changed=ch.filter(x=>x.changed);const adult=ch.filter(x=>x.pos==='a').length;
+  const short=t=>t.length>70?t.slice(0,68)+'…':t;
+  const firstAdult=ch.filter(x=>x.first==='a').length;const hard={};ch.filter(x=>x.first!=='a').forEach(x=>{const b=blockOf(x.n);hard[b]=(hard[b]||0)+1});
+  return{cnt,order,total:ch.length,top,changed,adult,firstAdult,hard,
+    noticed:top?`Чаще всего мои первые реакции – из позиции «${POS[top].n}»`+(p.map.disc.filter(Boolean).length?'. '+cap(p.map.disc.filter(Boolean).slice(-1)[0]):''):'',
+    chose:changed.length?changed.slice(-2).map(x=>short(x.ch)).join('; '):(adult?`${adult} раз я выбрал(а) позицию Взрослого`:''),
+    tried:changed.length?short(changed[changed.length-1].ch):''};
+}
+function checkHTML(S,p){
+  if(!S.total)return'';
+  const BOT='https://t.me/DreamPlanCreateBot';
+  const ask=`<div class="box"><h4>Ты уже прошёл(ла) бот «Жизнь. Правила игры» и написал(а) свой манифест?</h4><div class="row"><button class="opt" data-bot="1" aria-pressed="${p.bot===true}" style="flex:1">Да, манифест есть</button><button class="opt" data-bot="0" aria-pressed="${p.bot===false}" style="flex:1">Ещё нет</button></div></div>`;
+  if(p.bot===undefined)return ask;
+  const all=S.firstAdult===S.total,pct=Math.round(S.firstAdult/S.total*100);
+  const hb=Object.keys(S.hard).sort((a,b)=>S.hard[b]-S.hard[a]).map(b=>`${BLOCKS[b].n} (${BLOCKS[b].a})`);
+  const tp=S.order.filter(k=>k!=='a')[0];
+  const stat=all?'':`<p>Из позиции Взрослого – ${S.firstAdult} из ${S.total} первых реакций (${pct}%). Чаще всего вместо неё включается «${POS[tp].n}». Больше всего сложностей в периодах: ${hb.slice(0,2).join(', ')}.</p>`;
+  const btn=t=>`<a href="${BOT}" target="_blank" rel="noopener">${t}</a>`;
+  let h;
+  if(p.bot&&all)h=`<div class="check" style="background:var(--adult)"><h3>Проверка пройдена</h3><p>Во всех ${S.total} ситуациях твоя первая реакция – из позиции Взрослого. Твой манифест работает: ты живёшь из него, а не только знаешь его.</p><p>Ты прошёл(ла) весь путь в боте – тебя ждёт подарок: бесплатный разбор манифеста.</p>${btn('Записаться на разбор манифеста')}</div>`;
+  else if(p.bot)h=`<div class="check" style="background:var(--green)"><h3>Где манифест пока не держит</h3>${stat}<p>Манифест написан – а игра показывает, в каких ситуациях ты пока возвращаешься в старые реакции. Это не провал, а точные места для работы. Принеси эти результаты на бесплатный разбор манифеста – разберём их вместе.</p>${btn('Записаться на разбор манифеста')}</div>`;
+  else if(all)h=`<div class="check" style="background:var(--adult)"><h3>Позиция Взрослого – твоя</h3><p>Во всех ${S.total} ситуациях твоя первая реакция – из позиции Взрослого. Это крепкая опора.</p><p>Следующий шаг – превратить её в свой манифест: ясное понимание, как ты выбираешь жить. В этом поможет бот «Жизнь. Правила игры», а за весь путь в нём – подарок: бесплатный разбор манифеста.</p>${btn('Пройти бот в Telegram')}</div>`;
+  else h=`<div class="check" style="background:var(--green)"><h3>Где тебе пока трудно</h3>${stat}<p>Это не оценка, а карта: она показывает, где позиция Взрослого ещё не стала твоей. Бот «Жизнь. Правила игры» помогает сформировать её шаг за шагом и написать свой манифест. Пройдёшь путь до конца – получишь в подарок бесплатный разбор манифеста.</p>${btn('Пройти бот в Telegram')}</div>`;
+  return ask+h;
+}
+function finaleHTML(el){
+  const p=P();
+  el.innerHTML=head()+`<span class="tag" style="background:var(--b3)">Финал игры</span><h2>Путь пройден</h2>${(()=>{const S=pathSummary(p);if(!S.total)return'';return `<div class="box"><h4>Твой путь в выборах – ${S.total} ситуаций</h4>${S.order.map(k=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px"><span>${POS[k].n}</span><span style="height:10px;border-radius:5px;background:${POS[k].c};width:${Math.max(6,S.cnt[k]/S.total*100)}%"></span><b style="text-align:right">${S.cnt[k]}</b></div>`).join('')}${S.changed.length?`<p style="margin-top:8px">Ты ${S.changed.length} раз нашёл(ла) другой способ поступить.</p>`:''}</div>`+checkHTML(S,p)})()}<p>Подведи итог своего пути:</p>
+   <label class="lab" for="f1">Одно главное осознание, которое пришло во время игры</label><textarea id="f1">${esc(p.map.aw||'')}</textarea>
+   <label class="lab" for="f2">Что я забираю с собой в свою жизнь дальше</label><textarea id="f2">${esc(p.map.take||'')}</textarea>
+   <div class="aff">«Путь продолжается. Но теперь ты идёшь его осознанно.»</div>
+   <div class="endrow"><button class="btn ghost" id="bCert">${p.age==='adult'?'Сертификат':'Детский сертификат'}</button><button class="btn" id="bFin">${G.players.filter(q=>!q.finished).length>1?'Завершить и передать ход':'Завершить игру'}</button></div>`;
+  $('#f1').oninput=e=>{p.map.aw=e.target.value;save()};$('#f2').oninput=e=>{p.map.take=e.target.value;save()};
+  el.querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{p.bot=b.dataset.bot==='1';render()});
+  $('#bCert').onclick=()=>openCert(G.cur);
+  $('#bFin').onclick=()=>{p.finished=true;G.log.push(`${p.name} прошёл(ла) путь`);nextPlayer()};
+}
+function overHTML(){
+  setTimeout(()=>document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>openCert(+b.dataset.cert)),0);
+  setTimeout(()=>document.querySelectorAll('[data-mapo]').forEach(b=>b.onclick=()=>openMap(+b.dataset.mapo)),0);
+  return `<h2>Я прошёл этот путь. Я – это я.</h2><p>Игра завершена. У каждого игрока остаются карта пути и сертификат – их можно дополнить и сохранить.</p>`+G.players.map((p,i)=>`<div class="box row" style="justify-content:space-between"><span class="row"><i style="width:14px;height:14px;border-radius:50%;background:${p.color};display:inline-block"></i><b>${esc(p.name)}</b><span class="muted">${p.pts.reduce((a,b)=>a+b,0)} очк.</span></span><span class="row"><button class="btn ghost" data-mapo="${i}" style="min-height:44px;padding:8px 16px">Карта игрока</button><button class="btn" data-cert="${i}" style="min-height:44px;padding:8px 16px">Сертификат</button></span></div>`).join('')+`<div class="endrow"><span></span><button class="btn link" data-go="home">На главную</button></div>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html,after){$('#sheetBody').innerHTML=html;$('#sheet').classList.remove('hidden');document.body.style.overflow='hidden';after&&after()}
+function closeSheet(){$('#sheet').classList.add('hidden');document.body.style.overflow=''}
+$('#sheetX').onclick=closeSheet;$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+const rulesHTML=arr=>{let h='',inL=false;for(const[t,k]of arr){if(k==='li'){if(!inL){h+='<ul>';inL=true}h+=`<li>${esc(t)}</li>`;continue}if(inL){h+='</ul>';inL=false}h+=k==='h'?`<h3>${esc(t)}</h3>`:`<p>${esc(t)}</p>`}return h+(inL?'</ul>':'')};
+function openRules(tab){
+  const host=D.rulesBase.findIndex(x=>x[0]==='КАРТОЧКА ВЕДУЩЕГО');
+  const T={base:['Базовая версия',D.rulesBase.slice(1,host)],family:['Семейная версия',D.rulesFamily.slice(1)]};if(!T[tab])tab='base';
+  openSheet(`<h2>Правила игры</h2><div class="tabs">${Object.entries(T).map(([k,[n]])=>`<button data-t="${k}" aria-pressed="${k===tab}">${n}</button>`).join('')}</div><div class="rules">${rulesHTML(T[tab][1])}${rulesHTML(D.finale)}</div>`,()=>document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openRules(b.dataset.t)));
+}
+function openLookup(n,v){
+  v=v||(G?G.v:'base');n=n||1;const c=D[v][n-1],b=BLOCKS[blockOf(n)];
+  const f=(l,s)=>s?`<div class="box"><h4>${l}</h4><p>${esc(s)}</p></div>`:'';
+  openSheet(`<h2>Открыть ячейку</h2><div class="row"><input id="lkN" type="number" min="1" max="112" value="${n}" style="width:110px" aria-label="Номер ячейки"><div class="tabs" style="margin:0"><button data-lv="base" aria-pressed="${v==='base'}">Базовая</button><button data-lv="family" aria-pressed="${v==='family'}">Семейная</button></div></div>
+   <p class="muted" style="font-size:14px">Удобно, если вы играете на бумажном поле с настоящим кубиком.</p>
+   <span class="tag" style="background:${b.c}">${b.n} · ${b.a}</span><h3 style="font-size:30px">${n}. ${esc(c.title)}</h3>${c.text.map(x=>`<p>${esc(x)}</p>`).join('')}
+   ${f('Ребёнок',c.child)}${f('Родитель',c.parent)}${f('Взрослый',c.adult)}${f('Взрослый – новый взгляд',c.adultNew)}${f('Выбор',c.choice)}${f('Осознание',c.aware)}${f('Мини-действие',c.action)}${c.aff?`<div class="aff">${esc(c.aff)}</div>`:''}`,()=>{
+    $('#lkN').onchange=e=>{const k=Math.min(112,Math.max(1,+e.target.value||1));openLookup(k,v)};
+    document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLookup(+$('#lkN').value||1,b.dataset.lv));});
+}
+function openPlayers(){
+  openSheet(`<h2>Карты игроков</h2>`+G.players.map((p,i)=>`<div class="box row" style="justify-content:space-between"><span class="row"><i style="width:14px;height:14px;border-radius:50%;background:${p.color};display:inline-block"></i><b>${esc(p.name)}</b></span><span class="row"><button class="btn ghost" data-mp="${i}" style="min-height:44px;padding:8px 16px">Карта игрока</button><button class="btn ghost" data-ct="${i}" style="min-height:44px;padding:8px 16px">Сертификат</button></span></div>`).join('')+
+   `<h3>Если играете на бумажном поле</h3><p class="muted" style="font-size:14px">Переставить фишку на нужную ячейку:</p><div class="row"><select id="mvP" style="width:auto">${G.players.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select><input id="mvN" type="number" min="1" max="112" placeholder="№ ячейки" style="width:130px"><button class="btn ghost" id="mvGo" style="min-height:44px;padding:8px 16px">Переставить</button></div>
+   <div class="row" style="margin-top:18px"><button class="btn link" id="bQuit">Закончить игру и выйти на главную</button></div>`,()=>{
+    document.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>openMap(+b.dataset.mp));
+    document.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>openCert(+b.dataset.ct));
+    $('#mvGo').onclick=()=>{const p=G.players[+$('#mvP').value],n=+$('#mvN').value;if(!(n>=1&&n<=112))return toast('Номер ячейки – от 1 до 112');p.entered=true;p.idx=PATH.indexOf(n);if(n>6)p.p1=true;if(n>92)p.p3=true;save();closeSheet();renderGame();toast(`${p.name} – на ячейке ${n}`)};
+    $('#bQuit').onclick=()=>{closeSheet();home()};});
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{if(!D)return;const k=b.dataset.open;k==='rules'?openRules(G?G.v:'base'):k==='lookup'?openLookup():openPlayers()});
+
+/* ---------- player map & certificates (drawn on the author's sheets) ---------- */
+const IMG={};const img=src=>IMG[src]||(IMG[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}));
+function wrap(ctx,text,w){const words=String(text||'').replace(/\s+/g,' ').trim().split(' ');const lines=[];let l='';for(const wd of words){const t=l?l+' '+wd:wd;if(ctx.measureText(t).width>w&&l){lines.push(l);l=wd}else l=t}if(l)lines.push(l);return lines}
+function put(ctx,text,x1,x2,ys,size,font,color){
+  if(!text||!String(text).trim())return;let s=size,lines;
+  for(;s>=size*.55;s-=1){ctx.font=`${s}px ${font}`;lines=wrap(ctx,text,x2-x1);if(lines.length<=ys.length)break}
+  if(lines.length>ys.length){lines=lines.slice(0,ys.length);let L=lines[ys.length-1];while(ctx.measureText(L+'…').width>x2-x1&&L.length)L=L.slice(0,-1);lines[ys.length-1]=L+'…'}
+  ctx.fillStyle=color;ctx.textBaseline='alphabetic';lines.forEach((l,i)=>ctx.fillText(l,x1+4,ys[i]-5));
+}
+const INK='#24406b',HAND='Caveat, cursive';
+async function drawSheet(kind,p){
+  await Promise.all([document.fonts.load('40px Caveat'),document.fonts.load('600 20px Manrope')]).catch(()=>{});
+  const im=await img(kind==='map'?'img/map.jpg':kind==='cert'?'img/cert.jpg':'img/cert-child.jpg');
+  const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);
+  const w=(t,a,b,ys,s=40)=>put(x,t,a,b,ys,s,HAND,INK);const m=p.map,c=p.cert,tot=p.pts.reduce((a,b)=>a+b,0);
+  if(kind==='map'){
+    w(p.name,201,698,[261]);w(m.start,375,698,[302]);w(m.now,86,663,[416]);w(m.support,191,728,[532]);
+    [[301,809,660],[352,803,697],[373,781,733],[346,793,770]].forEach(([a,b,y],i)=>w(m.disc[i],a,b,[y],34));
+    [[450,860,896],[437,887,931],[472,898,966]].forEach(([a,b,y],i)=>w(m.react[i],a,b,[y],34));
+    w(m.newch,191,912,[1073,1098],34);w(m.phrases,192,911,[1194,1219],34);w(m.take,193,716,[1495],34);w(m.step,193,765,[1593],34);
+    x.font=`44px ${HAND}`;x.fillStyle=INK;x.textAlign='center';[[360,p.pts[0]],[476,p.pts[1]],[600,p.pts[2]],[729,p.pts[3]],[851,tot]].forEach(([cx,v])=>x.fillText(String(v),cx,1362));x.textAlign='left';
+    if(G.v==='base'){const d=x.getImageData(395,1708,1,1).data;x.fillStyle=`rgb(${d[0]},${d[1]},${d[2]})`;x.fillRect(236,1696,86,26);x.font='500 20px Manrope, sans-serif';x.fillStyle='#3d3a33';x.fillText('Базовая',240,1717)}
+  }else if(kind==='cert'){
+    w(p.name,89,689,[472],46);w(c.noticed,184,734,[969,1004],34);w(c.chose,184,734,[1111,1146],34);w(c.take,184,734,[1247,1282],34);
+    x.filter='blur(6px)';x.drawImage(im,80,1410,470,2,80,1406,470,60);x.filter='none';
+    w(String(tot),276,413,[1336]);w(c.date||G.date,217,503,[1394],34);
+  }else{
+    w(p.name,176,1071,[436],48);w(c.felt,439,1028,[612],36);w(c.surprised,531,1043,[678],36);w(c.tried,595,1056,[744],36);w(c.can,498,1057,[809],36);
+    x.drawImage(im,590,1318,412,5,590,1266,412,50);
+    w(c.power,189,1045,[916],36);w(c.remember,189,1043,[1017,1067],36);w(c.date||G.date,151,446,[1296],34);
+  }
+  return cv;
+}
+async function preview(kind,p){try{const cv=await drawSheet(kind,p);$('#prevImg').src=cv.toDataURL('image/jpeg',.88)}catch(e){$('#prevImg').alt='Не удалось нарисовать лист'}}
+async function saveSheet(kind,p,fmt){
+  if(!downloads)return toast('Скачивание здесь недоступно – сохраните картинку ниже долгим нажатием');
+  const cv=await drawSheet(kind,p);const base=(kind==='map'?'Карта игрока':kind==='cert'?'Сертификат':'Детский сертификат')+' – '+p.name;
+  let data,fn;
+  if(fmt==='pdf'){
+    if(!window.jspdf)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}).catch(()=>{});
+    if(!window.jspdf)return toast('Не удалось подготовить PDF – сохраните картинкой');
+    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);data=doc.output('blob');fn=base+'.pdf';
+  }else{data=await new Promise(r=>cv.toBlob(r,'image/png'));fn=base+'.png'}
+  try{await downloads.save({filename:fn,data});toast('Готово')}catch(e){toast(e&&e.code==='declined'?'Сохранение отменено':'Не получилось сохранить файл')}
+}
+function fieldsForm(defs,obj,kind,p){
+  return `<div class="form2">${defs.map(([k,l,ta,w])=>`<div class="${w?'w':''}"><label for="f_${k}">${l}</label>${ta?`<textarea id="f_${k}" data-f="${k}">${esc(obj[k]||'')}</textarea>`:`<input id="f_${k}" data-f="${k}" value="${esc(obj[k]||'')}">`}</div>`).join('')}</div>`;
+}
+function bindForm(obj,kind,p){let t;document.querySelectorAll('#sheetBody [data-f]').forEach(e=>e.oninput=()=>{const k=e.dataset.f,m=k.match(/^(\w+)(\d)$/);if(m&&Array.isArray(obj[m[1]]))obj[m[1]][+m[2]]=e.value;else obj[k]=e.value;save();clearTimeout(t);t=setTimeout(()=>preview(kind,p),500)});
+  $('#dlPng').onclick=()=>saveSheet(kind,p,'png');$('#dlPdf').onclick=()=>saveSheet(kind,p,'pdf');preview(kind,p)}
+const dlRow=`<div class="row" style="margin-top:18px"><button class="btn" id="dlPdf">Скачать PDF для печати</button><button class="btn ghost" id="dlPng">Скачать картинку</button></div><p class="muted" id="dlNote" style="font-size:13px"></p>`;
+function openMap(i){
+  const p=G.players[i],m=p.map;if(!m.newch){const S=pathSummary(p);if(S.chose)m.newch=S.chose}const flat={...m};m.disc.forEach((v,k)=>flat['disc'+k]=v);m.react.forEach((v,k)=>flat['react'+k]=v);
+  const proxy=new Proxy(flat,{set(o,k,v){o[k]=v;const mm=String(k).match(/^(disc|react)(\d)$/);if(mm)m[mm[1]][+mm[2]]=v;else m[k]=v;return true}});
+  const ch=p.choices.slice(-4).map(x=>x.ch).join('; ');
+  openSheet(`<h2>Карта игрока – ${esc(p.name)}</h2><p class="muted" style="font-size:14px">Заполняется по ходу игры. Не анализируй – просто записывай, что зацепило. Открытия из ходов попадают сюда сами.</p>
+   <div class="ptbl"><div>База<b>${p.pts[0]}</b></div><div>Прошлое<b>${p.pts[1]}</b></div><div>Настоящее<b>${p.pts[2]}</b></div><div>Будущее<b>${p.pts[3]}</b></div><div>Итого<b>${p.pts.reduce((a,b)=>a+b,0)}</b></div></div>`+
+   fieldsForm([['start','Я начинаю этот путь из точки'],['now','Что сейчас происходит в моей жизни – одно слово или фраза'],['support','Моя опора – что даёт силу',0,1],['disc0','Открытия: блок База'],['disc1','Открытия: блок Прошлое'],['disc2','Открытия: блок Настоящее'],['disc3','Открытия: блок Будущее'],['react0','Когда мне страшно, я обычно'],['react1','Когда мне больно, я обычно'],['react2','Когда мне говорят «нет», я обычно',0,1],['newch','Мои новые выборы – что я попробовал(а) по-другому',1,1],['phrases','Фразы, которые остались',1,1],['take','Что я беру с собой – одно осознание, один выбор, одно слово'],['step','Мой следующий шаг – самое маленькое действие после игры']],flat)+
+   (ch?`<p class="muted" style="font-size:14px">Подсказка – выборы, отмеченные в ходах: ${esc(ch)}</p>`:'')+((p.later||[]).length?`<div class="box"><h4>К чему вернуться позже</h4>${p.later.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'')+dlRow+`<div class="prev"><img id="prevImg" alt="Карта игрока на бланке"></div>`,()=>bindForm(proxy,'map',p));
+}
+function openCert(i){
+  const p=G.players[i],c=p.cert,kid=p.age!=='adult',m=p.map;
+  const S=pathSummary(p);
+  if(!kid){if(!c.noticed)c.noticed=S.noticed||m.disc.filter(Boolean).slice(-1)[0]||'';if(!c.chose)c.chose=m.newch||S.chose;if(!c.take)c.take=m.take||m.aw||''}
+  else{if(!c.tried)c.tried=S.tried;if(!c.remember)c.remember=m.take||m.aw||''}
+  c.date??=G.date;
+  const defs=kid?[['felt','Сегодня я чувствовал(а)'],['surprised','Удивился(ась), когда'],['tried','Попробовал(а) по-новому'],['can','Понял(а), что могу'],['power','Моя сила – это',0,1],['remember','Больше всего мне запомнилось',1,1],['date','Дата']]
+   :[['noticed','Во время игры я заметил(а) в себе',1,1],['chose','Я выбрал(а) по-новому',1,1],['take','Я беру с собой дальше',1,1],['date','Дата']];
+  openSheet(`<h2>${kid?'Детский сертификат':'Сертификат участника'} – ${esc(p.name)}</h2><p class="muted" style="font-size:14px">${G.v==='base'?'Очки осознанности':'Очки силы'} пути: <b>${p.pts.reduce((a,b)=>a+b,0)}</b>. Сертификат – не оценка. Это карта пути, который человек прошёл.</p>`+fieldsForm(defs,c)+dlRow+`<div class="prev"><img id="prevImg" alt="Сертификат на бланке"></div>`,()=>bindForm(c,kid?'kid':'cert',p));
+  if(!downloads)$('#dlNote').textContent='Если кнопки не сработают, сохраните картинку ниже долгим нажатием.';
+}
+
+/* ---------- boot ---------- */
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;home()}).catch(()=>{$('#resumeInfo').textContent='Не удалось загрузить ячейки игры. Обновите страницу.'});
+home();
+/* Скачивание файлов средствами браузера */
+downloads={save:({filename,data})=>new Promise((res,rej)=>{try{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);res()}catch(e){rej(e)}})};
+/* Чтение вслух средствами браузера – только если есть русский голос */
+(function(){
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return;
+  const pick=()=>{const v=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));if(!v.length)return false;
+    const voice=v.find(x=>x.localService)||v[0];
+    tts={speak:(text,o)=>new Promise(r=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.voice=voice;u.rate=(o&&o.rate)||.92;u.onend=r;u.onerror=r;speechSynthesis.speak(u)})};
+    if(G&&G.phase==='cell'&&!$('#vGame').classList.contains('hidden'))render();return true};
+  if(!pick())speechSynthesis.addEventListener('voiceschanged',function h(){if(pick())speechSynthesis.removeEventListener('voiceschanged',h)});
+})();
+}
+</script>
+</body>
+</html>
